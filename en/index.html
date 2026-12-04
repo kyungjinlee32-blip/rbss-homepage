@@ -175,14 +175,6 @@ section + section{border-top:1px solid var(--line)}
 .ov-grid b{color:var(--ink);font-weight:600}
 @media (min-width:1100px){.ov-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ov-grid{grid-template-columns:1fr}}
-.ov-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--accent);background:var(--surface);border-color:var(--accent)}
-.ov-toggle .arw{display:inline-block;transition:transform .2s}
-.ov-toggle[aria-expanded="true"] .arw{transform:rotate(180deg)}
-.ov-grid[hidden],.fold[hidden]{display:none}
-.fold{margin-top:16px}
-#library .ov-toggle{margin-bottom:8px}
-#library .fold{margin:8px 0 12px}
-.ov-block .ov-grid{margin-top:16px}
 @media (max-width:520px){.kv div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 
@@ -310,6 +302,7 @@ section[id],.hero{scroll-margin-top:110px}
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#experts" data-open-experts>Our Experts</a></li>
+        <li><a href="#overseas">Overseas</a></li>
         <li><a href="#services">Services</a></li>
         <li><a href="#projects">Track Record</a></li>
         <li><a href="#library">Resources</a></li>
@@ -385,24 +378,6 @@ section[id],.hero{scroll-margin-top:110px}
         </dl>
       </article>
     </div>
-    <div class="ov-block">
-      <h3 class="ov-title">Overseas assignments and international companies</h3>
-      <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="ov-list" data-show="Show all 12" data-hide="Hide"><span class="lbl">Show all 12</span><span class="arw" aria-hidden="true">▾</span></button>
-      <ul class="ov-grid" id="ov-list" hidden>
-              <li><b>KBR · Iraq CSSP Project</b> (May 2026 to present)<br>PMC Technical Safety Lead for TotalEnergies' Iraq Common Seawater Supply Project. Leads PMC technical safety in detailed design; reviews EPC contractor HSE and technical safety deliverables and vendor proposals including fire protection systems against TotalEnergies GS-GR-HSE specifications; reviews HAZID, HAZOP, SIL and fire and explosion risk assessments.</li>
-              <li><b>Budapest, Hungary · Samsung SDI Hungary</b> (Oct 2023 to Oct 2025)<br>Director, Safety Advisor. Safety advisory for the Plant 2-2 expansion and modification project at a lithium-ion battery manufacturing plant.</li>
-              <li><b>Matheson Gas Production Korea</b> (Aug 2022 to Oct 2023)<br>Director, EHS Team Leader. Overall EHS management of a specialty gas production facility for the semiconductor industry.</li>
-              <li><b>DNV Korea</b> (Mar 2022 to Aug 2022)<br>Principal Consultant. HAZOP for hydrogen projects, Bow-Tie analysis, and ISRS (International Safety Rating System) consulting.</li>
-              <li><b>Kuwait · Kuwait Oil Company (KOC) Headquarters</b> (Nov 2017 to May 2019)<br>Project Safety Engineer. Operated project HSE procedures for the national oil company, reviewed risk reports, and managed EHS for GC projects.</li>
-              <li><b>Siemens Energy Solutions</b> (Apr 2014 to Jun 2015)<br>Director, HSE Manager. HSE management of two power plant projects in Korea and set-up of the EHS system for the Korea branch.</li>
-              <li><b>Iraq · Australia · Samsung Engineering, Design HSE</b> (Oct 2013 to Mar 2014)<br>Design HSE for the BADRA Project (Iraq) and the INPEX Ichthys CPF Project (Australia, SIL gap closing); proposal support for a UAE offshore project.</li>
-              <li><b>Abu Dhabi, UAE · Samsung Engineering, SGD U&amp;O Project</b> (Sep 2010 to Mar 2013)<br>Project HSE Manager (with Fluor as PMC, USD 1.5 billion project). Managed 50 HSE staff and 8,000 subcontractor workers, achieving 36 million man-hours without LTI.</li>
-              <li><b>UAE · Samsung Engineering, Borouge 2 &amp; 3 Projects</b> (Aug 2009 to Sep 2010)<br>HSE Manager (Tecnimont J/V). Commissioning HSE plan, PSSR and HAZARD Study 4/5 for the Borouge 2 OCU, achieving 6.5 million man-hours without LTI; developed HSE procedures and plans for Borouge 3 PO and LDPE (USD 900 million).</li>
-              <li><b>Kuwait · Saudi Arabia · Thailand · Egypt · GS Engineering &amp; Construction</b> (May 2007 to Jan 2008)<br>Project HSE Manager. Supported HSE system set-up for overseas plant projects and new project proposals.</li>
-              <li><b>Skikda, Algeria · Daelim Industrial, HDPE Rehabilitation Project</b> (May 2005 to Apr 2006)<br>HSE Manager. Established the safety management system and process safety management for the new plant.</li>
-              <li><b>Asaluyeh, Iran · Daelim Industrial, South Pars Gas Project</b> (Nov 2004 to Apr 2005)<br>Precommissioning Lead Engineer (JGC/TOYO J/V). Prepared commissioning manuals and start-up P&amp;IDs.</li>
-      </ul>
-    </div>
   </div>
 </section>
 
@@ -452,95 +427,10 @@ section[id],.hero{scroll-margin-top:110px}
   </div>
 </section>
 
-<section id="projects">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag"><b><i>03</i></b>Track Record</span>
-      <h2>Track Record</h2>
-      <p>Selected projects delivered by our principal consultant and senior experts.</p>
-    </div>
-    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="proj-list" data-show="Show all 8 projects" data-hide="Hide"><span class="lbl">Show all 8 projects</span><span class="arw" aria-hidden="true">▾</span></button>
-    <div class="fold" id="proj-list" hidden>
-    <div class="table-wrap">
-      <table>
-        <thead><tr><th>Year</th><th>Client type / project</th><th>Scope</th><th>Field</th></tr></thead>
-        <tbody>
-          <tr><td class="yr">2026</td><td>Automotive manufacturer, production plant (Korea)</td><td>PSM internal audit</td><td><span class="pill">PSM Audit</span></td></tr>
-          <tr><td class="yr">2022–24</td><td>Hydrogen plant project</td><td>HAZOP study</td><td><span class="pill">HAZOP</span></td></tr>
-          <tr><td class="yr">2022–24</td><td>Large petrochemical complex</td><td>HAZOP study</td><td><span class="pill">HAZOP</span></td></tr>
-          <tr><td class="yr">2022–24</td><td>Two steelworks of a Korean steel company</td><td>ISRS assessment</td><td><span class="pill">Safety Culture</span></td></tr>
-          <tr><td class="yr">2019–22</td><td>Korean refining company</td><td>Safety assessments of production sites and logistics centers, HAZOP of an R&amp;D HDPE pilot plant, safety culture program for subsidiaries, revision of emergency scenarios (PHAST)</td><td><span class="pill">Assessment · HAZOP · QRA</span></td></tr>
-          <tr><td class="yr">2017</td><td>Middle East national oil company project</td><td>HSE system assessment</td><td><span class="pill">HSE Assessment</span></td></tr>
-          <tr><td class="yr">2008</td><td>Refinery upgrading (HOU) project</td><td>HSE report review and logistics center safety assessment</td><td><span class="pill">HSE Assessment</span></td></tr>
-          <tr><td class="yr">1996–2002</td><td>Korean petrochemical company</td><td>PSM set-up and maintenance; HAZOP of NCC, BTX, SM, MTBE, BD, PB, LDPE, HDPE and PP units</td><td><span class="pill">PSM·HAZOP</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="note">To protect client confidentiality, clients are listed by industry.</p>
-    </div>
-  </div>
-</section>
-
-<section id="library">
-  <div class="wrap">
-    <div class="sec-head">
-      <span class="tag"><b><i>04</i></b>Resources</span>
-      <h2>Resources</h2>
-      <p>Free PSM materials and API &amp; EN code summaries you can put straight to use in process safety practice. The documents are currently in Korean.</p>
-    </div>
-    <h3 class="libgroup">PSM materials <span class="open">Free</span></h3>
-    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-1" data-show="Show all 4" data-hide="Hide"><span class="lbl">Show all 4</span><span class="arw" aria-hidden="true">▾</span></button>
-    <div class="fold" id="lib-1" hidden>
-    <div class="lib">
-      <a class="doc" href="../docs/rbss-psm-guide.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Report Submission Guide</h3><p>Who must submit, report structure, the submission, review, verification and implementation assessment process, and common deficiencies</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-psm-12-elements.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM 12 Elements Practical Checklist</h3><p>What to prepare for each element and what to verify on site</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-psm-vs-rbps.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Korean PSM vs RBPS</h3><p>Mapping of the 12 Korean PSM elements to the 20 elements of Risk Based Process Safety (RBPS), and five areas worth strengthening</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-psm-roadmap.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Roadmap</h3><p>A five-stage path: assessment, set-up, embedding, grade improvement and risk-based advancement</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-    </div>
-    </div>
-    <h3 class="libgroup">API &amp; EN Code Summaries <span class="open">Open</span></h3>
-    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-2" data-show="Show all 15" data-hide="Hide"><span class="lbl">Show all 15</span><span class="arw" aria-hidden="true">▾</span></button>
-    <div class="fold" id="lib-2" hidden>
-    <p class="note" style="margin:-6px 0 14px">One- to two-page summaries of key international process safety codes, written by RBSS in its own words. The original standards are copyrighted by their publishers and are not posted here.</p>
-    <div class="lib">
-      <a class="doc" href="../docs/rbss-api-code-overview.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Guide to Process Safety API &amp; EN Codes</h3><p>Codes by topic, which code to read first for common questions, and the HSE codes in the API E&amp;P collection</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-580.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 580 Risk-Based Inspection</h3><p>Risk = PoF x CoF, assessment types, damage mechanisms, re-assessment</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-520-2.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 520 Part II PRD Installation</h3><p>Inlet pressure loss, back pressure, loads and isolation valves</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-2218.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 2218 Fireproofing Practices</h3><p>Fire-scenario envelope, fire resistance ratings, materials, inspection</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-2510a.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Publ 2510A LPG Storage Fire Protection</h3><p>Layout, drainage, ignition control, cooling water and BLEVE response</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-752.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 752 Location of Permanent Buildings</h3><p>Building siting evaluation for explosion, fire and toxic release</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-std-2610.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Std 2610 Terminal and Tank Facilities</h3><p>Siting, safe operations, fire protection, tanks, dikes and loading</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-en-1918-5.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>EN 1918-5 Underground Gas Storage Surface Facilities</h3><p>Functional recommendations from design to operation and maintenance</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-14j.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14J Offshore Design and Hazards Analysis</h3><p>Containment, ignition prevention, escalation control and escape</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-14c.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14C Basic Surface Safety Systems</h3><p>Two levels of protection, SAT, SAC and SAFE charts</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-14b.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14B Subsurface Safety Valve Systems</h3><p>Closure sequence, control system, setting depth and testing</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-publ-761.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Publ 761 Model RMP Guidance for E&amp;P</h3><p>RMP applicability, program levels, hazard assessment and prevention</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-74.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 74 Onshore Production Occupational Safety</h3><p>Contractor safety, safe work practices, training and emergency response</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-51r.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 51R Onshore Environmental Protection</h3><p>Roads, well operations, gathering lines, facilities and reclamation</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-      <a class="doc" href="../docs/rbss-api-rp-67.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 67 Oilfield Explosives Safety</h3><p>Surface and downhole equipment, wellsite procedures and training</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
-    </div>
-    </div>
-    <h3 class="libgroup">Other materials</h3>
-    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-3" data-show="Show all 3" data-hide="Hide"><span class="lbl">Show all 3</span><span class="arw" aria-hidden="true">▾</span></button>
-    <div class="fold" id="lib-3" hidden>
-    <div class="lib">
-      <article class="doc"><span class="ftype">XLSX</span><div><h3>HAZOP Worksheet Template</h3><p>Standard template for node, guide word, deviation, causes, consequences and safeguards</p></div><span class="status">Coming soon</span></article>
-      <article class="doc"><span class="ftype">PDF</span><div><h3>Serious Accidents Punishment Act Guide</h3><p>Duties of top management and checklist items for the safety and health management system</p></div><span class="status">Coming soon</span></article>
-      <article class="doc"><span class="ftype">PDF</span><div><h3>Professional Engineer Exam Notes</h3><p>Model-answer notes on PSM applicability and the R value, implementation assessment, MOC, emergency response plans and more</p></div><span class="status">To be released</span></article>
-    </div>
-    </div>
-    <div class="links">
-      <a href="https://www.kosha.or.kr" target="_blank" rel="noopener">Korea Occupational Safety and Health Agency (KOSHA) ↗</a>
-      <a href="https://www.law.go.kr" target="_blank" rel="noopener">Korea Law Information Center ↗</a>
-      <a href="https://www.moel.go.kr" target="_blank" rel="noopener">Ministry of Employment and Labor ↗</a>
-    </div>
-  </div>
-</section>
-
 <section id="qa">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag"><b><i>05</i></b>Q&amp;A</span>
+      <span class="tag"><b><i>03</i></b>Q&amp;A</span>
       <h2>Frequently Asked Questions</h2>
       <p>Common questions about process safety management in Korea and RBSS services. Ask us anything using the form.</p>
     </div>
@@ -576,7 +466,7 @@ section[id],.hero{scroll-margin-top:110px}
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag"><b><i>06</i></b>Contact</span>
+      <span class="tag"><b><i>04</i></b>Contact</span>
       <h2>Contact Us</h2>
       <p>Tell us what you need, whether a new PSM report, implementation assessment preparation, HAZOP or risk assessment, and our experts will review it and get back to you. We work in Korean and English.</p>
     </div>
@@ -659,6 +549,106 @@ section[id],.hero{scroll-margin-top:110px}
     </div>
 </dialog>
 
+<dialog id="overseas" class="exp-dlg" aria-labelledby="overseas-title">
+  <div class="exp-dlg-head">
+    <div>
+      <span class="tag"><b><i>RBSS</i></b>Overseas</span>
+      <h2 id="overseas-title">Overseas assignments and international companies</h2>
+      <p>Overseas assignments and international company experience of Kyung-Jin Lee, Principal Consultant.</p>
+    </div>
+    <button type="button" class="exp-close" aria-label="Close">&times;</button>
+  </div>
+  <ul class="ov-grid">
+              <li><b>KBR · Iraq CSSP Project</b> (May 2026 to present)<br>PMC Technical Safety Lead for TotalEnergies' Iraq Common Seawater Supply Project. Leads PMC technical safety in detailed design; reviews EPC contractor HSE and technical safety deliverables and vendor proposals including fire protection systems against TotalEnergies GS-GR-HSE specifications; reviews HAZID, HAZOP, SIL and fire and explosion risk assessments.</li>
+              <li><b>Budapest, Hungary · Samsung SDI Hungary</b> (Oct 2023 to Oct 2025)<br>Director, Safety Advisor. Safety advisory for the Plant 2-2 expansion and modification project at a lithium-ion battery manufacturing plant.</li>
+              <li><b>Matheson Gas Production Korea</b> (Aug 2022 to Oct 2023)<br>Director, EHS Team Leader. Overall EHS management of a specialty gas production facility for the semiconductor industry.</li>
+              <li><b>DNV Korea</b> (Mar 2022 to Aug 2022)<br>Principal Consultant. HAZOP for hydrogen projects, Bow-Tie analysis, and ISRS (International Safety Rating System) consulting.</li>
+              <li><b>Kuwait · Kuwait Oil Company (KOC) Headquarters</b> (Nov 2017 to May 2019)<br>Project Safety Engineer. Operated project HSE procedures for the national oil company, reviewed risk reports, and managed EHS for GC projects.</li>
+              <li><b>Siemens Energy Solutions</b> (Apr 2014 to Jun 2015)<br>Director, HSE Manager. HSE management of two power plant projects in Korea and set-up of the EHS system for the Korea branch.</li>
+              <li><b>Iraq · Australia · Samsung Engineering, Design HSE</b> (Oct 2013 to Mar 2014)<br>Design HSE for the BADRA Project (Iraq) and the INPEX Ichthys CPF Project (Australia, SIL gap closing); proposal support for a UAE offshore project.</li>
+              <li><b>Abu Dhabi, UAE · Samsung Engineering, SGD U&amp;O Project</b> (Sep 2010 to Mar 2013)<br>Project HSE Manager (with Fluor as PMC, USD 1.5 billion project). Managed 50 HSE staff and 8,000 subcontractor workers, achieving 36 million man-hours without LTI.</li>
+              <li><b>UAE · Samsung Engineering, Borouge 2 &amp; 3 Projects</b> (Aug 2009 to Sep 2010)<br>HSE Manager (Tecnimont J/V). Commissioning HSE plan, PSSR and HAZARD Study 4/5 for the Borouge 2 OCU, achieving 6.5 million man-hours without LTI; developed HSE procedures and plans for Borouge 3 PO and LDPE (USD 900 million).</li>
+              <li><b>Kuwait · Saudi Arabia · Thailand · Egypt · GS Engineering &amp; Construction</b> (May 2007 to Jan 2008)<br>Project HSE Manager. Supported HSE system set-up for overseas plant projects and new project proposals.</li>
+              <li><b>Skikda, Algeria · Daelim Industrial, HDPE Rehabilitation Project</b> (May 2005 to Apr 2006)<br>HSE Manager. Established the safety management system and process safety management for the new plant.</li>
+              <li><b>Asaluyeh, Iran · Daelim Industrial, South Pars Gas Project</b> (Nov 2004 to Apr 2005)<br>Precommissioning Lead Engineer (JGC/TOYO J/V). Prepared commissioning manuals and start-up P&amp;IDs.</li>
+      </ul>
+</dialog>
+
+<dialog id="projects" class="exp-dlg" aria-labelledby="projects-title">
+  <div class="exp-dlg-head">
+    <div>
+      <span class="tag"><b><i>RBSS</i></b>Track Record</span>
+      <h2 id="projects-title">Track Record</h2>
+      <p>Selected projects delivered by our principal consultant and senior experts.</p>
+    </div>
+    <button type="button" class="exp-close" aria-label="Close">&times;</button>
+  </div>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Year</th><th>Client type / project</th><th>Scope</th><th>Field</th></tr></thead>
+      <tbody>
+        <tr><td class="yr">2026</td><td>Automotive manufacturer, production plant (Korea)</td><td>PSM internal audit</td><td><span class="pill">PSM Audit</span></td></tr>
+        <tr><td class="yr">2022–24</td><td>Hydrogen plant project</td><td>HAZOP study</td><td><span class="pill">HAZOP</span></td></tr>
+        <tr><td class="yr">2022–24</td><td>Large petrochemical complex</td><td>HAZOP study</td><td><span class="pill">HAZOP</span></td></tr>
+        <tr><td class="yr">2022–24</td><td>Two steelworks of a Korean steel company</td><td>ISRS assessment</td><td><span class="pill">Safety Culture</span></td></tr>
+        <tr><td class="yr">2019–22</td><td>Korean refining company</td><td>Safety assessments of production sites and logistics centers, HAZOP of an R&amp;D HDPE pilot plant, safety culture program for subsidiaries, revision of emergency scenarios (PHAST)</td><td><span class="pill">Assessment · HAZOP · QRA</span></td></tr>
+        <tr><td class="yr">2017</td><td>Middle East national oil company project</td><td>HSE system assessment</td><td><span class="pill">HSE Assessment</span></td></tr>
+        <tr><td class="yr">2008</td><td>Refinery upgrading (HOU) project</td><td>HSE report review and logistics center safety assessment</td><td><span class="pill">HSE Assessment</span></td></tr>
+        <tr><td class="yr">1996–2002</td><td>Korean petrochemical company</td><td>PSM set-up and maintenance; HAZOP of NCC, BTX, SM, MTBE, BD, PB, LDPE, HDPE and PP units</td><td><span class="pill">PSM·HAZOP</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="note">To protect client confidentiality, clients are listed by industry.</p>
+</dialog>
+
+<dialog id="library" class="exp-dlg" aria-labelledby="library-title">
+  <div class="exp-dlg-head">
+    <div>
+      <span class="tag"><b><i>RBSS</i></b>Resources</span>
+      <h2 id="library-title">Resources</h2>
+      <p>Free PSM materials and API &amp; EN code summaries you can put straight to use in process safety practice. The documents are currently in Korean.</p>
+    </div>
+    <button type="button" class="exp-close" aria-label="Close">&times;</button>
+  </div>
+  <h3 class="libgroup">PSM materials <span class="open">Free</span></h3>
+  <div class="lib">
+    <a class="doc" href="../docs/rbss-psm-guide.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Report Submission Guide</h3><p>Who must submit, report structure, the submission, review, verification and implementation assessment process, and common deficiencies</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-psm-12-elements.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM 12 Elements Practical Checklist</h3><p>What to prepare for each element and what to verify on site</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-psm-vs-rbps.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Korean PSM vs RBPS</h3><p>Mapping of the 12 Korean PSM elements to the 20 elements of Risk Based Process Safety (RBPS), and five areas worth strengthening</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-psm-roadmap.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Roadmap</h3><p>A five-stage path: assessment, set-up, embedding, grade improvement and risk-based advancement</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+  </div>
+  <h3 class="libgroup">API &amp; EN Code Summaries <span class="open">Open</span></h3>
+  <p class="note" style="margin:-6px 0 14px">One- to two-page summaries of key international process safety codes, written by RBSS in its own words. The original standards are copyrighted by their publishers and are not posted here.</p>
+  <div class="lib">
+    <a class="doc" href="../docs/rbss-api-code-overview.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Guide to Process Safety API &amp; EN Codes</h3><p>Codes by topic, which code to read first for common questions, and the HSE codes in the API E&amp;P collection</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-580.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 580 Risk-Based Inspection</h3><p>Risk = PoF x CoF, assessment types, damage mechanisms, re-assessment</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-520-2.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 520 Part II PRD Installation</h3><p>Inlet pressure loss, back pressure, loads and isolation valves</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-2218.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 2218 Fireproofing Practices</h3><p>Fire-scenario envelope, fire resistance ratings, materials, inspection</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-2510a.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Publ 2510A LPG Storage Fire Protection</h3><p>Layout, drainage, ignition control, cooling water and BLEVE response</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-752.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 752 Location of Permanent Buildings</h3><p>Building siting evaluation for explosion, fire and toxic release</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-std-2610.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Std 2610 Terminal and Tank Facilities</h3><p>Siting, safe operations, fire protection, tanks, dikes and loading</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-en-1918-5.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>EN 1918-5 Underground Gas Storage Surface Facilities</h3><p>Functional recommendations from design to operation and maintenance</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-14j.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14J Offshore Design and Hazards Analysis</h3><p>Containment, ignition prevention, escalation control and escape</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-14c.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14C Basic Surface Safety Systems</h3><p>Two levels of protection, SAT, SAC and SAFE charts</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-14b.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 14B Subsurface Safety Valve Systems</h3><p>Closure sequence, control system, setting depth and testing</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-publ-761.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API Publ 761 Model RMP Guidance for E&amp;P</h3><p>RMP applicability, program levels, hazard assessment and prevention</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-74.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 74 Onshore Production Occupational Safety</h3><p>Contractor safety, safe work practices, training and emergency response</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-51r.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 51R Onshore Environmental Protection</h3><p>Roads, well operations, gathering lines, facilities and reclamation</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+    <a class="doc" href="../docs/rbss-api-rp-67.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 67 Oilfield Explosives Safety</h3><p>Surface and downhole equipment, wellsite procedures and training</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
+  </div>
+  <h3 class="libgroup">Other materials</h3>
+  <div class="lib">
+    <article class="doc"><span class="ftype">XLSX</span><div><h3>HAZOP Worksheet Template</h3><p>Standard template for node, guide word, deviation, causes, consequences and safeguards</p></div><span class="status">Coming soon</span></article>
+    <article class="doc"><span class="ftype">PDF</span><div><h3>Serious Accidents Punishment Act Guide</h3><p>Duties of top management and checklist items for the safety and health management system</p></div><span class="status">Coming soon</span></article>
+    <article class="doc"><span class="ftype">PDF</span><div><h3>Professional Engineer Exam Notes</h3><p>Model-answer notes on PSM applicability and the R value, implementation assessment, MOC, emergency response plans and more</p></div><span class="status">To be released</span></article>
+  </div>
+  <div class="links">
+    <a href="https://www.kosha.or.kr" target="_blank" rel="noopener">Korea Occupational Safety and Health Agency (KOSHA) ↗</a>
+    <a href="https://www.law.go.kr" target="_blank" rel="noopener">Korea Law Information Center ↗</a>
+    <a href="https://www.moel.go.kr" target="_blank" rel="noopener">Ministry of Employment and Labor ↗</a>
+  </div>
+</dialog>
+
 <footer>
   <div class="wrap">
     <div><strong>RBSS Co., Ltd. (Risk Based Safety Solutions)</strong><p>Designated Safety Management Agency · Business reg. no. 348-81-03742</p><p>Tel +82-10-5285-3814 · Fax +82-70-7543-3824 · kyungjinlee32@gmail.com</p></div>
@@ -667,14 +657,14 @@ section[id],.hero{scroll-margin-top:110px}
 </footer>
 
 <script>
-(function(){
-  var d=document.getElementById('experts');if(!d||!d.showModal)return;
-  function open(e){if(e)e.preventDefault();if(!d.open)d.showModal();}
-  document.querySelectorAll('[data-open-experts],a[href="#experts"]').forEach(function(a){a.addEventListener('click',open);});
+['experts','overseas','projects','library'].forEach(function(id){
+  var d=document.getElementById(id);if(!d||!d.showModal)return;
+  function open(e){if(e)e.preventDefault();document.querySelectorAll('dialog[open]').forEach(function(o){if(o!==d)o.close();});if(!d.open)d.showModal();}
+  document.querySelectorAll((id==='experts'?'[data-open-experts],':'')+'a[href="#'+id+'"]').forEach(function(a){a.addEventListener('click',open);});
   d.querySelector('.exp-close').addEventListener('click',function(){d.close();});
   d.addEventListener('click',function(e){if(e.target===d)d.close();});
-  if(location.hash==='#experts')open();
-})();
+  if(location.hash==='#'+id)open();
+});
 </script>
 <script>
 /* Q&A form: sends to the same FormSubmit address as the contact form */
@@ -921,9 +911,5 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
-<script>
-document.querySelectorAll('.ov-toggle').forEach(function(b){var l=document.getElementById(b.getAttribute('aria-controls'));if(!l)return;
-b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.hidden=!o;b.querySelector('.lbl').textContent=o?b.dataset.hide:b.dataset.show;});});
-</script>
 </body>
 </html>

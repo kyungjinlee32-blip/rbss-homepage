@@ -175,6 +175,14 @@ section + section{border-top:1px solid var(--line)}
 .ov-grid b{color:var(--ink);font-weight:600}
 @media (min-width:1100px){.ov-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ov-grid{grid-template-columns:1fr}}
+.ov-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--accent);background:var(--surface);border-color:var(--accent)}
+.ov-toggle .arw{display:inline-block;transition:transform .2s}
+.ov-toggle[aria-expanded="true"] .arw{transform:rotate(180deg)}
+.ov-grid[hidden],.fold[hidden]{display:none}
+.fold{margin-top:16px}
+#library .ov-toggle{margin-bottom:8px}
+#library .fold{margin:8px 0 12px}
+.ov-block .ov-grid{margin-top:16px}
 @media (max-width:520px){.kv div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 
@@ -379,7 +387,8 @@ section[id],.hero{scroll-margin-top:110px}
     </div>
     <div class="ov-block">
       <h3 class="ov-title">해외 근무 및 해외사 경력</h3>
-      <ul class="ov-grid">
+      <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="ov-list" data-show="12건 펼쳐 보기" data-hide="접기"><span class="lbl">12건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+      <ul class="ov-grid" id="ov-list" hidden>
               <li><b>KBR · 이라크 CSSP Project</b> (2026.05~현재)<br>PMC Technical Safety Lead (TotalEnergies 발주, Iraq Common Seawater Supply Project). 상세설계 단계 PMC Technical Safety 총괄, EPC 계약자 HSE·Technical Safety 산출물 및 소방설비 등 Vendor 제안 검토(TotalEnergies GS-GR-HSE 기준), HAZID·HAZOP·SIL·화재폭발위험성평가 검토</li>
               <li><b>헝가리 부다페스트 · Samsung SDI Hungary</b> (2023.10~2025.10)<br>Director, Safety Advisor. 이차전지 제조공장 2-2 증설·개조 프로젝트 안전 자문</li>
               <li><b>Matheson Gas Production Korea</b> (2022.08~2023.10)<br>Director, EHS 팀장. 반도체용 특수가스 생산시설 EHS 총괄</li>
@@ -450,6 +459,8 @@ section[id],.hero{scroll-margin-top:110px}
       <h2>주요 실적</h2>
       <p>대표 컨설턴트와 전문위원이 수행한 주요 프로젝트입니다.</p>
     </div>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="proj-list" data-show="8건 펼쳐 보기" data-hide="접기"><span class="lbl">8건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="proj-list" hidden>
     <div class="table-wrap">
       <table>
         <thead><tr><th>연도</th><th>고객 유형 / 프로젝트</th><th>수행 내용</th><th>분야</th></tr></thead>
@@ -466,6 +477,7 @@ section[id],.hero{scroll-margin-top:110px}
       </table>
     </div>
     <p class="note">고객사 보호를 위해 고객사 명칭은 업종으로 표기했습니다.</p>
+    </div>
   </div>
 </section>
 
@@ -477,13 +489,18 @@ section[id],.hero{scroll-margin-top:110px}
       <p>공정안전관리 실무에 바로 쓸 수 있는 PSM 자료와 API·EN 코드 요약을 공개합니다.</p>
     </div>
     <h3 class="libgroup">PSM 자료 <span class="open">공개</span></h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-1" data-show="4건 펼쳐 보기" data-hide="접기"><span class="lbl">4건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-1" hidden>
     <div class="lib">
       <a class="doc" href="docs/rbss-psm-guide.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>공정안전보고서(PSM) 제출 가이드</h3><p>제출 대상, 보고서 구성, 제출·심사·확인·이행평가 흐름, 자주 보완되는 부분</p></div><span class="status on">PDF 열기 ↗</span></a>
       <a class="doc" href="docs/rbss-psm-12-elements.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM 12대 요소 실무 체크리스트</h3><p>요소별 준비 사항과 현장에서 확인할 점</p></div><span class="status on">PDF 열기 ↗</span></a>
       <a class="doc" href="docs/rbss-psm-vs-rbps.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>한국 PSM vs RBPS 비교</h3><p>PSM 12대 요소와 위험기반 공정안전(RBPS) 20개 요소 대응표, 보완하면 좋은 5가지</p></div><span class="status on">PDF 열기 ↗</span></a>
       <a class="doc" href="docs/rbss-psm-roadmap.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM 로드맵</h3><p>진단, 구축, 정착, 등급 상향, 위험기반 고도화까지 5단계 추진 방향</p></div><span class="status on">PDF 열기 ↗</span></a>
     </div>
+    </div>
     <h3 class="libgroup">API·EN 코드 요약 <span class="open">공개</span></h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-2" data-show="15건 펼쳐 보기" data-hide="접기"><span class="lbl">15건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-2" hidden>
     <p class="note" style="margin:-6px 0 14px">공정안전 관련 국제 코드를 RBSS가 코드별 1~2장으로 직접 요약·해설한 자료입니다. 원문은 발행기관의 저작물이므로 게시하지 않습니다.</p>
     <div class="lib">
       <a class="doc" href="docs/rbss-api-code-overview.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>공정안전 관련 API·EN 코드 안내</h3><p>분야별 코드 목록, 상황별로 먼저 볼 코드, E&amp;P 표준의 HSE 분야</p></div><span class="status on">PDF 열기 ↗</span></a>
@@ -502,11 +519,15 @@ section[id],.hero{scroll-margin-top:110px}
       <a class="doc" href="docs/rbss-api-rp-51r.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 51R 육상 석유·가스 생산 환경 보호 요약</h3><p>도로, 유정 작업, 집유관, 시설, 폐쇄·복구</p></div><span class="status on">PDF 열기 ↗</span></a>
       <a class="doc" href="docs/rbss-api-rp-67.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 67 유전 폭약 안전 요약</h3><p>지상·지하 장비, 현장 절차, 안전 모드, 교육</p></div><span class="status on">PDF 열기 ↗</span></a>
     </div>
+    </div>
     <h3 class="libgroup">기타 자료</h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-3" data-show="3건 펼쳐 보기" data-hide="접기"><span class="lbl">3건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-3" hidden>
     <div class="lib">
       <article class="doc"><span class="ftype">XLSX</span><div><h3>HAZOP 워크시트 양식</h3><p>Node·Guide word·Deviation·원인·결과·안전조치 표준 양식</p></div><span class="status">준비 중</span></article>
       <article class="doc"><span class="ftype">PDF</span><div><h3>중대재해처벌법 대응 가이드</h3><p>경영책임자 의무와 안전보건관리체계 점검 항목</p></div><span class="status">준비 중</span></article>
       <article class="doc"><span class="ftype">PDF</span><div><h3>기술사 자료</h3><p>PSM 대상 판정·R값, 이행상태평가, MOC, 비상조치계획 등 기술사 답안형 정리 자료</p></div><span class="status">추후 공개</span></article>
+    </div>
     </div>
     <div class="links">
       <a href="https://www.kosha.or.kr" target="_blank" rel="noopener">한국산업안전보건공단(KOSHA) ↗</a>
@@ -900,5 +921,9 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
+<script>
+document.querySelectorAll('.ov-toggle').forEach(function(b){var l=document.getElementById(b.getAttribute('aria-controls'));if(!l)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.hidden=!o;b.querySelector('.lbl').textContent=o?b.dataset.hide:b.dataset.show;});});
+</script>
 </body>
 </html>

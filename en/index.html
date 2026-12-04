@@ -175,6 +175,14 @@ section + section{border-top:1px solid var(--line)}
 .ov-grid b{color:var(--ink);font-weight:600}
 @media (min-width:1100px){.ov-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ov-grid{grid-template-columns:1fr}}
+.ov-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--accent);background:var(--surface);border-color:var(--accent)}
+.ov-toggle .arw{display:inline-block;transition:transform .2s}
+.ov-toggle[aria-expanded="true"] .arw{transform:rotate(180deg)}
+.ov-grid[hidden],.fold[hidden]{display:none}
+.fold{margin-top:16px}
+#library .ov-toggle{margin-bottom:8px}
+#library .fold{margin:8px 0 12px}
+.ov-block .ov-grid{margin-top:16px}
 @media (max-width:520px){.kv div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 
@@ -379,7 +387,8 @@ section[id],.hero{scroll-margin-top:110px}
     </div>
     <div class="ov-block">
       <h3 class="ov-title">Overseas assignments and international companies</h3>
-      <ul class="ov-grid">
+      <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="ov-list" data-show="Show all 12" data-hide="Hide"><span class="lbl">Show all 12</span><span class="arw" aria-hidden="true">▾</span></button>
+      <ul class="ov-grid" id="ov-list" hidden>
               <li><b>KBR · Iraq CSSP Project</b> (May 2026 to present)<br>PMC Technical Safety Lead for TotalEnergies' Iraq Common Seawater Supply Project. Leads PMC technical safety in detailed design; reviews EPC contractor HSE and technical safety deliverables and vendor proposals including fire protection systems against TotalEnergies GS-GR-HSE specifications; reviews HAZID, HAZOP, SIL and fire and explosion risk assessments.</li>
               <li><b>Budapest, Hungary · Samsung SDI Hungary</b> (Oct 2023 to Oct 2025)<br>Director, Safety Advisor. Safety advisory for the Plant 2-2 expansion and modification project at a lithium-ion battery manufacturing plant.</li>
               <li><b>Matheson Gas Production Korea</b> (Aug 2022 to Oct 2023)<br>Director, EHS Team Leader. Overall EHS management of a specialty gas production facility for the semiconductor industry.</li>
@@ -450,6 +459,8 @@ section[id],.hero{scroll-margin-top:110px}
       <h2>Track Record</h2>
       <p>Selected projects delivered by our principal consultant and senior experts.</p>
     </div>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="proj-list" data-show="Show all 8 projects" data-hide="Hide"><span class="lbl">Show all 8 projects</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="proj-list" hidden>
     <div class="table-wrap">
       <table>
         <thead><tr><th>Year</th><th>Client type / project</th><th>Scope</th><th>Field</th></tr></thead>
@@ -466,6 +477,7 @@ section[id],.hero{scroll-margin-top:110px}
       </table>
     </div>
     <p class="note">To protect client confidentiality, clients are listed by industry.</p>
+    </div>
   </div>
 </section>
 
@@ -477,13 +489,18 @@ section[id],.hero{scroll-margin-top:110px}
       <p>Free PSM materials and API &amp; EN code summaries you can put straight to use in process safety practice. The documents are currently in Korean.</p>
     </div>
     <h3 class="libgroup">PSM materials <span class="open">Free</span></h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-1" data-show="Show all 4" data-hide="Hide"><span class="lbl">Show all 4</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-1" hidden>
     <div class="lib">
       <a class="doc" href="../docs/rbss-psm-guide.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Report Submission Guide</h3><p>Who must submit, report structure, the submission, review, verification and implementation assessment process, and common deficiencies</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
       <a class="doc" href="../docs/rbss-psm-12-elements.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM 12 Elements Practical Checklist</h3><p>What to prepare for each element and what to verify on site</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
       <a class="doc" href="../docs/rbss-psm-vs-rbps.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Korean PSM vs RBPS</h3><p>Mapping of the 12 Korean PSM elements to the 20 elements of Risk Based Process Safety (RBPS), and five areas worth strengthening</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
       <a class="doc" href="../docs/rbss-psm-roadmap.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>PSM Roadmap</h3><p>A five-stage path: assessment, set-up, embedding, grade improvement and risk-based advancement</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
     </div>
+    </div>
     <h3 class="libgroup">API &amp; EN Code Summaries <span class="open">Open</span></h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-2" data-show="Show all 15" data-hide="Hide"><span class="lbl">Show all 15</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-2" hidden>
     <p class="note" style="margin:-6px 0 14px">One- to two-page summaries of key international process safety codes, written by RBSS in its own words. The original standards are copyrighted by their publishers and are not posted here.</p>
     <div class="lib">
       <a class="doc" href="../docs/rbss-api-code-overview.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>Guide to Process Safety API &amp; EN Codes</h3><p>Codes by topic, which code to read first for common questions, and the HSE codes in the API E&amp;P collection</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
@@ -502,11 +519,15 @@ section[id],.hero{scroll-margin-top:110px}
       <a class="doc" href="../docs/rbss-api-rp-51r.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 51R Onshore Environmental Protection</h3><p>Roads, well operations, gathering lines, facilities and reclamation</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
       <a class="doc" href="../docs/rbss-api-rp-67.pdf" target="_blank" rel="noopener"><span class="ftype">PDF</span><div><h3>API RP 67 Oilfield Explosives Safety</h3><p>Surface and downhole equipment, wellsite procedures and training</p></div><span class="status on">Open PDF (Korean) ↗</span></a>
     </div>
+    </div>
     <h3 class="libgroup">Other materials</h3>
+    <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="lib-3" data-show="Show all 3" data-hide="Hide"><span class="lbl">Show all 3</span><span class="arw" aria-hidden="true">▾</span></button>
+    <div class="fold" id="lib-3" hidden>
     <div class="lib">
       <article class="doc"><span class="ftype">XLSX</span><div><h3>HAZOP Worksheet Template</h3><p>Standard template for node, guide word, deviation, causes, consequences and safeguards</p></div><span class="status">Coming soon</span></article>
       <article class="doc"><span class="ftype">PDF</span><div><h3>Serious Accidents Punishment Act Guide</h3><p>Duties of top management and checklist items for the safety and health management system</p></div><span class="status">Coming soon</span></article>
       <article class="doc"><span class="ftype">PDF</span><div><h3>Professional Engineer Exam Notes</h3><p>Model-answer notes on PSM applicability and the R value, implementation assessment, MOC, emergency response plans and more</p></div><span class="status">To be released</span></article>
+    </div>
     </div>
     <div class="links">
       <a href="https://www.kosha.or.kr" target="_blank" rel="noopener">Korea Occupational Safety and Health Agency (KOSHA) ↗</a>
@@ -900,5 +921,9 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
+<script>
+document.querySelectorAll('.ov-toggle').forEach(function(b){var l=document.getElementById(b.getAttribute('aria-controls'));if(!l)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.hidden=!o;b.querySelector('.lbl').textContent=o?b.dataset.hide:b.dataset.show;});});
+</script>
 </body>
 </html>

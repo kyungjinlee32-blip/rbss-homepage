@@ -175,6 +175,11 @@ section + section{border-top:1px solid var(--line)}
 .ov-grid b{color:var(--ink);font-weight:600}
 @media (min-width:1100px){.ov-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ov-grid{grid-template-columns:1fr}}
+.ov-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--accent);background:var(--surface);border-color:var(--accent)}
+.ov-toggle .arw{display:inline-block;transition:transform .2s}
+.ov-toggle[aria-expanded="true"] .arw{transform:rotate(180deg)}
+.ov-grid[hidden]{display:none}
+.ov-block .ov-grid{margin-top:16px}
 @media (max-width:520px){.kv div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 
@@ -379,7 +384,8 @@ section[id],.hero{scroll-margin-top:110px}
     </div>
     <div class="ov-block">
       <h3 class="ov-title">해외 근무 및 해외사 경력</h3>
-      <ul class="ov-grid">
+      <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="ov-list" data-show="12건 펼쳐 보기" data-hide="접기"><span class="lbl">12건 펼쳐 보기</span><span class="arw" aria-hidden="true">▾</span></button>
+      <ul class="ov-grid" id="ov-list" hidden>
               <li><b>KBR · 이라크 CSSP Project</b> (2026.05~현재)<br>PMC Technical Safety Lead (TotalEnergies 발주, Iraq Common Seawater Supply Project). 상세설계 단계 PMC Technical Safety 총괄, EPC 계약자 HSE·Technical Safety 산출물 및 소방설비 등 Vendor 제안 검토(TotalEnergies GS-GR-HSE 기준), HAZID·HAZOP·SIL·화재폭발위험성평가 검토</li>
               <li><b>헝가리 부다페스트 · Samsung SDI Hungary</b> (2023.10~2025.10)<br>Director, Safety Advisor. 이차전지 제조공장 2-2 증설·개조 프로젝트 안전 자문</li>
               <li><b>Matheson Gas Production Korea</b> (2022.08~2023.10)<br>Director, EHS 팀장. 반도체용 특수가스 생산시설 EHS 총괄</li>
@@ -900,5 +906,9 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
+<script>
+(function(){var b=document.querySelector('.ov-toggle'),l=document.getElementById('ov-list');if(!b||!l)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.hidden=!o;b.querySelector('.lbl').textContent=o?b.dataset.hide:b.dataset.show;});})();
+</script>
 </body>
 </html>

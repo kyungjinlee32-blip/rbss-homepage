@@ -175,6 +175,11 @@ section + section{border-top:1px solid var(--line)}
 .ov-grid b{color:var(--ink);font-weight:600}
 @media (min-width:1100px){.ov-grid{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ov-grid{grid-template-columns:1fr}}
+.ov-toggle{display:inline-flex;align-items:center;gap:10px;color:var(--accent);background:var(--surface);border-color:var(--accent)}
+.ov-toggle .arw{display:inline-block;transition:transform .2s}
+.ov-toggle[aria-expanded="true"] .arw{transform:rotate(180deg)}
+.ov-grid[hidden]{display:none}
+.ov-block .ov-grid{margin-top:16px}
 @media (max-width:520px){.kv div{grid-template-columns:1fr;gap:2px}}
 @media (max-width:860px){.about-grid{grid-template-columns:1fr}}
 
@@ -379,7 +384,8 @@ section[id],.hero{scroll-margin-top:110px}
     </div>
     <div class="ov-block">
       <h3 class="ov-title">Overseas assignments and international companies</h3>
-      <ul class="ov-grid">
+      <button type="button" class="btn ov-toggle" aria-expanded="false" aria-controls="ov-list" data-show="Show all 12" data-hide="Hide"><span class="lbl">Show all 12</span><span class="arw" aria-hidden="true">▾</span></button>
+      <ul class="ov-grid" id="ov-list" hidden>
               <li><b>KBR · Iraq CSSP Project</b> (May 2026 to present)<br>PMC Technical Safety Lead for TotalEnergies' Iraq Common Seawater Supply Project. Leads PMC technical safety in detailed design; reviews EPC contractor HSE and technical safety deliverables and vendor proposals including fire protection systems against TotalEnergies GS-GR-HSE specifications; reviews HAZID, HAZOP, SIL and fire and explosion risk assessments.</li>
               <li><b>Budapest, Hungary · Samsung SDI Hungary</b> (Oct 2023 to Oct 2025)<br>Director, Safety Advisor. Safety advisory for the Plant 2-2 expansion and modification project at a lithium-ion battery manufacturing plant.</li>
               <li><b>Matheson Gas Production Korea</b> (Aug 2022 to Oct 2023)<br>Director, EHS Team Leader. Overall EHS management of a specialty gas production facility for the semiconductor industry.</li>
@@ -900,5 +906,9 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
+<script>
+(function(){var b=document.querySelector('.ov-toggle'),l=document.getElementById('ov-list');if(!b||!l)return;
+b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);l.hidden=!o;b.querySelector('.lbl').textContent=o?b.dataset.hide:b.dataset.show;});})();
+</script>
 </body>
 </html>

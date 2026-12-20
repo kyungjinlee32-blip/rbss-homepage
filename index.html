@@ -299,7 +299,8 @@ section[id],.hero{scroll-margin-top:110px}
     <nav class="main" aria-label="주 메뉴">
       <ul>
         <li><a href="#about">회사 소개</a></li>
-        <li><a href="#experts" data-open-experts>전문위원 소개</a></li>
+        <!-- 전문위원 소개 임시 비공개: 다시 공개하려면 아래 li의 hidden과 dialog#experts의 data-off를 지우세요 -->
+        <li hidden><a href="#experts" data-open-experts>전문위원 소개</a></li>
         <li><a href="#overseas">해외 경력</a></li>
         <li><a href="#services">서비스</a></li>
         <li><a href="#projects">실적</a></li>
@@ -509,7 +510,7 @@ section[id],.hero{scroll-margin-top:110px}
   </div>
 </section>
 
-<dialog id="experts" class="exp-dlg" aria-labelledby="exp-title">
+<dialog id="experts" class="exp-dlg" data-off aria-labelledby="exp-title">
   <div class="exp-dlg-head">
     <div>
       <span class="tag"><b><i>RBSS</i></b>Experts</span>
@@ -699,7 +700,7 @@ section[id],.hero{scroll-margin-top:110px}
 
 <script>
 ['experts','overseas','projects','library'].forEach(function(id){
-  var d=document.getElementById(id);if(!d||!d.showModal)return;
+  var d=document.getElementById(id);if(!d||!d.showModal||d.hasAttribute('data-off'))return;
   function open(e){if(e)e.preventDefault();document.querySelectorAll('dialog[open]').forEach(function(o){if(o!==d)o.close();});if(!d.open)d.showModal();}
   document.querySelectorAll((id==='experts'?'[data-open-experts],':'')+'a[href="#'+id+'"]').forEach(function(a){a.addEventListener('click',open);});
   d.querySelector('.exp-close').addEventListener('click',function(){d.close();});

@@ -276,6 +276,15 @@ textarea{min-height:120px;resize:vertical}
 .qa h3.qhead{font-size:17px;margin:0 0 6px}
 .qa .qnote{font-size:13.5px;color:var(--muted);margin:0 0 4px}
 @media (max-width:900px){.qa{grid-template-columns:1fr}}
+/* 산업안전 뉴스 */
+.news{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+.news li + li{border-top:1px solid var(--line)}
+.news a{display:grid;grid-template-columns:96px 1fr auto;gap:16px;align-items:baseline;padding:14px 20px;text-decoration:none}
+.news a:hover .t{color:var(--blue);text-decoration:underline}
+.news time{font-family:var(--f-mono);font-size:13px;color:var(--muted)}
+.news .t{font-weight:500;min-width:0}
+.news .src{font-size:13px;color:var(--muted);white-space:nowrap}
+@media (max-width:600px){.news a{grid-template-columns:1fr auto;gap:2px 12px}.news .t{grid-column:1/-1;grid-row:1}}
 /* 방문자 수 */
 .visits{display:flex;gap:14px;flex-wrap:wrap;font-family:var(--f-mono);font-size:12.5px;opacity:.85}
 .visits[hidden]{display:none}
@@ -305,6 +314,7 @@ section[id],.hero{scroll-margin-top:110px}
         <li><a href="#services">서비스</a></li>
         <li><a href="#projects">실적</a></li>
         <li><a href="#library">자료실</a></li>
+        <li id="nav-news" hidden><a href="#news">뉴스</a></li>
         <li><a href="#qa">Q&amp;A</a></li>
         <li><a class="cta" href="#contact">상담 문의</a></li>
       </ul>
@@ -426,10 +436,22 @@ section[id],.hero{scroll-margin-top:110px}
   </div>
 </section>
 
+<section id="news" hidden>
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="tag"><b><i>03</i></b>News</span>
+      <h2>산업안전 뉴스</h2>
+      <p>산업재해와 안전보건 관련 기사를 매일 모읍니다. 제목을 누르면 매일노동뉴스 원문으로 이동합니다.</p>
+    </div>
+    <ul class="news" id="news-list"></ul>
+    <p class="note">출처: <a href="https://www.labortoday.co.kr/" target="_blank" rel="noopener">매일노동뉴스</a> · 기사 저작권은 매일노동뉴스에 있습니다. · 갱신 <span id="news-updated"></span></p>
+  </div>
+</section>
+
 <section id="qa">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag"><b><i>03</i></b>Q&amp;A</span>
+      <span class="tag"><b><i>04</i></b>Q&amp;A</span>
       <h2>자주 묻는 질문</h2>
       <p>공정안전관리와 RBSS 서비스에 대해 자주 받는 질문을 모았습니다. 궁금한 점은 오른쪽에서 바로 질문해 주세요.</p>
     </div>
@@ -465,7 +487,7 @@ section[id],.hero{scroll-margin-top:110px}
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
-      <span class="tag"><b><i>04</i></b>Contact</span>
+      <span class="tag"><b><i>05</i></b>Contact</span>
       <h2>상담 문의</h2>
       <p>공정안전보고서 신규 제출, 이행평가 대비, HAZOP·위험성평가 등 필요한 내용을 남겨 주시면 전문위원이 검토 후 연락드립니다.</p>
     </div>
@@ -942,5 +964,27 @@ section[id],.hero{scroll-margin-top:110px}
 })();
 </script>
 
+<script>
+/* 산업안전 뉴스: 매일 갱신되는 news-data 브랜치의 제목·링크 목록. 불러오지 못하면 섹션을 숨긴 채로 둔다 */
+(function(){
+  var sec=document.getElementById('news'),list=document.getElementById('news-list');if(!sec||!window.fetch)return;
+  fetch('https://raw.githubusercontent.com/kyungjinlee32-blip/rbss-homepage/news-data/news.json')
+  .then(function(r){if(!r.ok)throw 0;return r.json();})
+  .then(function(d){
+    d.items.slice(0,8).forEach(function(n){
+      if(n.link.indexOf('https://www.labortoday.co.kr/')!==0)return;
+      var li=document.createElement('li'),a=document.createElement('a'),t=document.createElement('time'),s=document.createElement('span'),o=document.createElement('span');
+      a.href=n.link;a.target='_blank';a.rel='noopener';
+      t.dateTime=n.date;t.textContent=n.date.replace(/-/g,'.');
+      s.className='t';s.lang='ko';s.textContent=n.title;
+      o.className='src';o.textContent='매일노동뉴스 ↗';
+      a.append(t,s,o);li.append(a);list.append(li);
+    });
+    if(!list.children.length)return;
+    document.getElementById('news-updated').textContent=d.updated.slice(0,10).replace(/-/g,'.');
+    sec.hidden=false;document.getElementById('nav-news').hidden=false;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

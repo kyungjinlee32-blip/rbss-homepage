@@ -16,7 +16,7 @@ LINK = re.compile(r"https://www\.labortoday\.co\.kr/news/articleView\.html\?idxn
 KST = timezone(timedelta(hours=9))
 KEEP_DAYS, MAX_ITEMS = 30, 30
 TOPIC = re.compile(
-    r"안전(?!망)|산재|산업재해|중대재해|작업중지|위험성\s?평가|사망사고|직업병|직업성|과로사"
+    r"(?<!환자)안전(?!망)|산재|산업재해|중대재해|작업중지|위험성\s?평가|사망사고|직업병|직업성|과로사"
     r"|추락|끼임|질식|폭발|누출|화학물질|유해물질|한파|폭염"
 )
 
